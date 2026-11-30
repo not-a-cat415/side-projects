@@ -1,0 +1,130 @@
+let level = 1
+let disableGreen = false
+
+function onSubmit() {
+    let result = false
+    if (level === 1 || level === 4) {
+    result = checkResult1()
+    }
+    else if (level % 2 === 0) {
+    result = checkResult2()
+    }
+    if (result) {
+    nextLevel()
+    }
+}
+
+function onCheck() {
+    let result = false
+    if (level >= 7) {
+    result = false
+    }
+    else if (level >= 5) {
+    result = checkResult4()
+    }
+    else if (level >= 3) {
+    result = checkResult3()
+    }
+    if (result) {
+    nextLevel()
+    }
+}
+
+function onCompute() {
+    let result = false
+    if (level === 7) {
+    result = checkResult5(document.getElementById("input").value)
+    }
+    else if ((level & (level << 1)) === 0) {
+    result = checkResult6(document.getElementById("input").value)
+    }
+    else {
+    result = false
+    }
+    if (result) {
+    nextLevel()
+    }
+}
+
+function checkResult1() {
+    let redState = getClassState("red")
+    let greenState = getClassState("green")
+    let blueState = getClassState("blue")
+    let redValue = redState[0] * 16 + redState[1] * 8 + redState[2] * 4 + redState[3] * 2 + redState[4] * 1
+    let greenValue = greenState[0] * 16 + greenState[1] * 8 + greenState[2] * 4 + greenState[3] * 2 + greenState[4] * 1
+    let blueValue = blueState[0] * 16 + blueState[1] * 8 + blueState[2] * 4 + blueState[3] * 2 + blueState[4] * 1
+    if (redValue === 6 + 7 * level && greenValue === 3 && blueValue === 7) {
+    return true
+    }
+    return false
+}
+
+function checkResult2() {
+    let redState = getClassState("red")
+    let greenState = getClassState("green")
+    let blueState = getClassState("blue")
+    let redValue = redState[0] * 16 + redState[1] * 8 + redState[2] * 4 + redState[3] * 2 + redState[4] * 1
+    let greenValue = greenState[0] * 16 + greenState[1] * 8 + greenState[2] * 4 + greenState[3] * 2 + greenState[4] * 1
+    let blueValue = blueState[0] * 16 + blueState[1] * 8 + blueState[2] * 4 + blueState[3] * 2 + blueState[4] * 1
+    if (redValue === 5 * level && greenValue === 2 * level && blueValue === 3 * level) {
+    return true
+    }
+    return false
+}
+
+function checkResult3() {
+    let redState = getClassState("red")
+    let greenState = getClassState("green")
+    let blueState = getClassState("blue")
+    let redValue = redState[0] * 16 + redState[1] * 8 + redState[2] * 4 + redState[3] * 2 + redState[4] * 1
+    let greenValue = greenState[0] * 16 + greenState[1] * 8 + greenState[2] * 4 + greenState[3] * 2 + greenState[4] * 1
+    let blueValue = blueState[0] * 16 + blueState[1] * 8 + blueState[2] * 4 + blueState[3] * 2 + blueState[4] * 1
+    if (redValue * greenValue === blueValue && redValue + greenValue + blueValue === 22 + 4 * level && redValue >= greenValue) {
+    return true
+    }
+    return false
+}
+
+function checkResult4() {
+    let redState = getClassState("red")
+    let greenState = getClassState("green")
+    let blueState = getClassState("blue")
+    let redValue = redState[0] * 16 + redState[1] * 8 + redState[2] * 4 + redState[3] * 2 + redState[4] * 1
+    let greenValue = greenState[0] * 16 + greenState[1] * 8 + greenState[2] * 4 + greenState[3] * 2 + greenState[4] * 1
+    let blueValue = blueState[0] * 16 + blueState[1] * 8 + blueState[2] * 4 + blueState[3] * 2 + blueState[4] * 1
+    if (redValue + blueValue === 8 + level && redValue + 2 * greenValue === 37 && redValue + blueValue * 2 + greenValue * 3 === 64) {
+    return true
+    }
+    return false
+}
+
+function checkResult5(value) {
+    let redState = getClassState("red")
+    let greenState = getClassState("green")
+    let blueState = getClassState("blue")
+    if (redState.map((bool, index) => greenState[index] === bool && blueState[index] === bool && Number(value[index]) === String(bool).length).filter(Boolean).length === 5) {
+    return true
+    }
+    return false
+}
+
+function checkResult6(value) {
+    let cellState = getClassState("cell")
+    let eligible = true
+    for (i=0; i<7; i++) {
+    if (cellState[i] !== cellState[12-i]) {
+        eligible = false
+    }
+    }
+    if (level === 10) {
+    let newValue = Array.from(value, char => String.fromCharCode(char.charCodeAt(0) + 3)).join("")
+    if (newValue !== newValue.toLowerCase() || newValue.length > 4) {return false}
+    return checkResult5(String(parseInt(newValue, 32)))
+    }
+    else if (eligible && checkResult5(String(Number(value) + 6767)) && (cellState.filter(Boolean).length === 3 * level - 21) && (level !== 9 || (!cellState[0]))) {
+    return true
+    }
+    return false
+}
+
+<output truncated>
