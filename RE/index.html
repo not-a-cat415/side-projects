@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>15 Cells</title>
+    <style>
+      * {
+        color: white;
+        font-family: arial;
+      }
+      button, input, option, select {
+        color: black;
+      }
+      body {
+        background-color: black;
+      }
+      .cell {
+        width: 6vw;
+        height: 20vw;
+        background-color: white;
+      }
+      .center {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
+      }
+      .red {
+        background-color: red;
+      }
+      .green {
+        background-color: green;
+      }
+      .blue {
+        background-color: blue;
+      }
+      .cell[data-active="false"] {
+        opacity: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gamecontainer">
+      <div class="center">
+        <p class="cell red" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell red" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell red" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell red" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell red" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell green" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell green" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell green" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell green" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell green" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell blue" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell blue" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell blue" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell blue" onclick="clicked(this)" data-active="false"></p>
+        <p class="cell blue" onclick="clicked(this)" data-active="false"></p>
+      </div>
+      <div class="center">
+        <p style="background-color:#ff7f7f; font-size: 30px; padding: 1px 7px 2px;">Level:&nbsp;<span id="level">1</span></p>
+        <button id="submit" onclick="onSubmit()" style="font-size: 30px;">Submit</button>
+        <button id="check" onclick="onCheck()" style="font-size: 30px; display: none;">Check</button>
+        <button id="compute" onclick="onCompute()" style="font-size: 30px; display: none;">Compute</button>
+        <input id="input" type="text" style="font-size: 30px; display: none;">
+      </div>
+    </div>
+    <div class="center" id="win" style="display: none;">
+      <h1>You win!</h1>
+    </div>
+  </body>
+  <script src="./script.js" defer></script>
+</html>
