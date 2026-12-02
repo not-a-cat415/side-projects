@@ -4,7 +4,8 @@
     <title>Fake bank login (no password for security)</title>
     <link rel="stylesheet" href="./styles.css">
   </head>
-  <body
+  <body>
+    <h1>Login</h1>
     <div class="center" id="content-div">
     <input id="username" placeholder="Enter username here:">
     <br>
@@ -13,6 +14,9 @@
     </div>
     <div class="center" id="user-div">
       <p>Welcome back,&nbsp;<span id="username"></span></p>
+    </div>
+    <div class="center" id="error-div">
+      <p>Error: User not found:&nbsp;<span id="errorname"></span></p>
     </div>
     <script src="./script.js"></script>
   </body>
