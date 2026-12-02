@@ -1,0 +1,40 @@
+if (!localStorage.users) {
+  localStorage.users = "special_user"
+}
+const params = new URLParams(window.location.search)
+if (params.username) {
+  document.getElementById("content-div").style.display = "none"
+  
+  const users = localStorage.users.split(" ")
+  
+  if (users.contains(params.username)) {
+    document.getElementById("error-div").style.display = "none"
+    document.getElementById("username").textContent = params.username
+  }
+  else {
+    document.getElementById("user-div").style.display = "none"
+    document.getElementById("errorname").textContent = "Error: User not found: " + params.username
+  }
+}
+else {
+  document.getElementById("user-div").style.display = "none"
+  document.getElementById("error-div").style.display = "none"
+
+  document.getElementById("submit").onclick = () => {
+    let username = document.getElementById("input").value
+    if (/^[a-zA-Z0-9_]+$/.test(username)) {
+      localStorage.users += " " + username
+      window.location.href = "./?username=" + username
+    }
+    else if (username === "") {
+      document.getElementById("error-div").style.display = ""
+      document.getElementById("content-div").style.display = "none"
+      document.getElementById("errorname").textContent = "Error: Username must not be empty"
+    }
+    else {
+      document.getElementById("error-div").style.display = ""
+      document.getElementById("content-div").style.display = "none"
+      document.getElementById("errorname").textContent = "Error: Username must only contain alphanumeric characters and underscores"
+    }
+  }
+}
