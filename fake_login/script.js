@@ -5,7 +5,7 @@ const params = new URLSearchParams(window.location.search)
 if (params.has("username")) {
   document.getElementById("content-div").style.display = "none"
   
-  const users = localStorage.users.split(" ")
+  const users = localStorage.fakeLoginUsers.split(" ")
   
   if (users.includes(params.get("username"))) {
     document.getElementById("error-div").style.display = "none"
