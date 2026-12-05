@@ -1,15 +1,15 @@
 if (!localStorage.users) {
   localStorage.users = "special_user"
 }
-const params = new URLParams(window.location.search)
-if (params.username) {
+const params = new URLSearchParams(window.location.search)
+if (params.get("username")) {
   document.getElementById("content-div").style.display = "none"
   
   const users = localStorage.users.split(" ")
   
-  if (users.contains(params.username)) {
+  if (users.includes(params.get("username"))) {
     document.getElementById("error-div").style.display = "none"
-    document.getElementById("username").textContent = params.username
+    document.getElementById("username").textContent = params.get("username")
   }
   else {
     document.getElementById("user-div").style.display = "none"
