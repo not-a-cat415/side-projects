@@ -2,7 +2,7 @@ if (!localStorage.users) {
   localStorage.users = "special_user"
 }
 const params = new URLSearchParams(window.location.search)
-if (params.get("username")) {
+if (params.has("username")) {
   document.getElementById("content-div").style.display = "none"
   
   const users = localStorage.users.split(" ")
