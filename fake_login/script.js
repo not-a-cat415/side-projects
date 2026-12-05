@@ -13,7 +13,7 @@ if (params.has("username")) {
   }
   else {
     document.getElementById("user-div").style.display = "none"
-    document.getElementById("errorname").textContent = "Error: User not found: " + params.username
+    document.getElementById("errorname").textContent = "Error: User not found: " + params.get("username")
   }
 }
 else {
