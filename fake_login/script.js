@@ -1,5 +1,5 @@
-if (!localStorage.users) {
-  localStorage.users = "special_user"
+if (!localStorage.fakeLoginusers) {
+  localStorage.fakeLoginusers = "special_user"
 }
 const params = new URLSearchParams(window.location.search)
 if (params.has("username")) {
