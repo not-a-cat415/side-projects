@@ -1,5 +1,5 @@
-if (!localStorage.fakeLoginusers) {
-  localStorage.fakeLoginusers = "special_user"
+if (!localStorage.fakeLoginUsers) {
+  localStorage.fakeLoginUsers = "special_user"
 }
 const params = new URLSearchParams(window.location.search)
 if (params.has("username")) {
@@ -23,7 +23,7 @@ else {
   document.getElementById("submit").onclick = () => {
     let username = document.getElementById("input").value
     if (/^[a-zA-Z0-9_]+$/.test(username)) {
-      localStorage.users += " " + username
+      localStorage.fakeLoginUsers += " " + username
       window.location.href = "./?username=" + username
     }
     else if (username === "") {
