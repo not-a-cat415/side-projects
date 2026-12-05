@@ -5,17 +5,17 @@
   <script>
     const counter = document.getElementById("stored")
     let ncounter = 0
-    if (localStorage.count === undefined) {
-      localStorage.count = 0
+    if (localStorage.testsLocalStorageCount === undefined) {
+      localStorage.testsLocalStorageCount = 0
     }
     else {
-      ncounter = Number(localStorage.count)
+      ncounter = Number(localStorage.testsLocalStorageCount)
     }
     counter.innerHTML = ncounter
     function countup() {
       ncounter += 1
       counter.innerHTML = ncounter
-      localStorage.count = ncounter
+      localStorage.testsLocalStorageCount = ncounter
     }
   </script>
 </html>
